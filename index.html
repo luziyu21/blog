@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="luziyu21 的个人博客，收集网页制作、视觉设计、日常工具与旅行记录中的小方法。">
+<title>博客 · luziyu21</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 14L31 2L22 29L13 20L26 7L10 18Z' fill='%232c58ec'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#faf9f5;--ink:#162134;--blue:#2856e4;--dim:#646e7d;--line:#dddeda;--soft:#eaeefb;--p:clamp(20px,5.8vw,100px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .2s,background .2s,transform .2s}
+button,input{font:inherit;border:0;background:none;padding:0}
+button:active{transform:scale(.95)}
+:focus-visible{outline:3px solid #e8864f;outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2,h3,p,figure,pre{margin:0}
+svg{display:block;flex:none}
+.icon{width:1.28em;height:1.28em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.wrap{width:min(1232px,100% - var(--p)*2);margin-inline:auto}
+.flex,.btn,.tool,.brand,.cat,.label,.search,.back,.meta{display:flex;align-items:center}
+.between{justify-content:space-between;gap:18px}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:80px;gap:26px}
+.brand{font:bold 23px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:-.055em;gap:9px;width:max-content}
+.brand svg{width:34px;height:34px}
+nav{display:flex;gap:clamp(26px,3.3vw,45px);align-items:center;font-weight:500;font-size:15px;letter-spacing:.04em}
+nav a{position:relative}
+nav a[aria-current]{font-weight:650;color:var(--blue)}
+nav a[aria-current]::after{content:"";height:3px;position:absolute;bottom:-9px;left:15%;right:15%;background:var(--blue);border-radius:5px}
+.tools{gap:16px;justify-content:flex-end}
+.search{padding:0 11px 0 13px;border:1px solid #d8dadb;border-radius:24px;gap:8px;height:38px;width:178px;color:#6b7482;font-size:14px}
+.search input{width:100%;min-width:0;color:var(--ink);outline:none}
+.search:focus-within{border-color:var(--blue)}
+.search kbd{line-height:18px;text-align:center;border:1px solid var(--line);border-radius:5px;min-width:18px;font-size:12px}
+.search:focus-within kbd,.search:has(input:not(:placeholder-shown)) kbd{display:none}
+.tool{justify-content:center;border:1px solid #d8dadb;border-radius:50%;width:40px;height:40px;flex:none}
+.tool[aria-pressed=true]{color:var(--blue);background:var(--soft);border-color:#bdc9fa}
+.tool[aria-pressed=true] svg{fill:currentColor}
+#find{display:none}
+.feature{display:grid;grid-template-columns:.89fr 1.11fr;gap:4.5%;align-items:center;padding:clamp(40px,4vw,66px) 0 clamp(48px,4.6vw,78px)}
+.art{display:block;overflow:hidden;border-radius:17px}
+.art>svg{width:100%;height:100%;transition:transform .5s ease}
+.feature .art{grid-row:1;grid-column:2;aspect-ratio:1.56}
+.label{gap:10px;color:var(--blue);font-size:14px;font-weight:650;letter-spacing:.08em}
+.label:before{content:"";width:26px;height:2px;background:currentColor}
+.feature h1{font-weight:720;line-height:1.27;letter-spacing:-.018em;font-size:clamp(32px,3.55vw,53px);margin:20px 0 16px}
+.feature h1 em{font:italic bold 1.08em Georgia,serif;color:var(--blue);letter-spacing:-.06em;margin-right:.09em;position:relative}
+.feature h1 em svg{width:110%;position:absolute;left:-4%;bottom:-9%;color:#7397ff}
+.feature p{font-size:clamp(15px,1.15vw,18px);letter-spacing:.04em;max-width:28em;text-wrap:balance;line-height:1.9;color:var(--dim)}
+.hero-act{gap:13px;margin-top:30px}
+.btn{justify-content:center;background:var(--blue);color:white;border-radius:30px;padding-inline:25px;gap:18px;min-height:47px;font-size:15px;font-weight:600}
+.btn .icon{width:19px}
+.hero-act .tool{width:47px;height:47px}
+.heading{border-top:1px solid var(--line);padding:34px 0 24px;align-items:center}
+.heading h2{font-size:clamp(24px,2vw,30px);letter-spacing:.02em;display:flex;align-items:center;gap:12px}
+.heading h2 svg{color:var(--blue);width:25px;height:25px}
+.cats{gap:5px}
+.cat{font-size:14px;font-weight:500;white-space:nowrap;line-height:36px;border-radius:30px;padding:0 17px;color:var(--dim)}
+.cat[aria-pressed=true]{background:var(--ink);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(18px,1.8vw,28px);padding:0 0 76px}
+.card{min-width:0;position:relative}
+.card .art{aspect-ratio:1.56;border-radius:13px}
+.card .tool{width:33px;height:33px;font-size:14px;position:absolute;right:12px;top:12px;border:0;background:#fffdf4ed}
+.meta{gap:11px;font-size:13px;color:var(--dim);margin:16px 0 7px;letter-spacing:.04em}
+.meta b{color:var(--blue);font-weight:600}
+.meta i{width:3px;height:3px;border-radius:50%;background:#999faa}
+.card h3{font-weight:650;font-size:clamp(18px,1.45vw,22px);line-height:1.53;letter-spacing:-.02em}
+.card p{font-size:14px;color:var(--dim);margin-top:7px;line-height:1.8;letter-spacing:.015em}
+.empty{grid-column:1/-1;text-align:center;background:#efefe9;display:grid;justify-items:center;padding:66px 18px;gap:16px;border-radius:18px;color:var(--dim)}
+.empty p{font-size:20px;color:var(--ink);font-weight:600}
+footer{padding:27px 0 35px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+footer .flex{gap:20px}
+footer .flex a{gap:5px}
+footer .brand{font-size:18px;color:var(--ink)}
+footer .brand svg{width:26px;height:26px}
+#notice{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);padding:11px 22px;background:var(--ink);color:#fff;border-radius:18px;width:max-content;max-width:92vw;font-size:14px;z-index:5}
+.bar{position:sticky;top:0;background:var(--paper);z-index:3;box-shadow:0 1px var(--line)}
+.bar>.flex{height:64px}
+.back{gap:9px;font-size:15px;white-space:nowrap}
+.progress{height:3px;width:100%;transform-origin:0 50%;background:var(--blue);transform:scaleX(0)}
+.layout{display:grid;grid-template-columns:minmax(0,765px) 190px;max-width:1070px;justify-content:space-between;gap:6%;padding:52px 0 70px}
+.layout article{min-width:0}
+.layout h1{font-size:clamp(32px,3.2vw,48px);line-height:1.35;margin:12px 0 15px;letter-spacing:-.018em}
+.layout .meta{margin-top:0;font-size:14px}
+.stand{font-size:18px;line-height:1.9;color:var(--dim);margin-bottom:28px}
+.layout .art{margin-bottom:38px;aspect-ratio:1.9}
+.copy h2{font-size:25px;line-height:1.5;margin:36px 0 12px}
+.copy p{font-size:17px;line-height:2.04;letter-spacing:.028em;margin:15px 0;color:#2d384a}
+.copy a,.upnext small{color:var(--blue);font-weight:600}
+.copy a{text-decoration:underline;text-underline-offset:5px}
+.copy pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;background:#eaeef6;color:#17325f;font:15px/1.95 Consolas,monospace;padding:20px 23px;border-radius:11px;margin:22px 0}
+.copy blockquote{border-left:3px solid var(--blue);margin:22px 0;padding:5px 0 5px 20px;color:#364e85;font-size:18px;line-height:1.9}
+.upnext{border-top:1px solid var(--line);margin-top:48px;padding-top:26px}
+.upnext strong{display:block;font-size:21px;margin-top:7px}
+.toc{position:sticky;top:106px;align-self:start;display:grid;gap:15px;font-size:14px;color:var(--dim);line-height:1.6}
+.toc strong{color:var(--ink);font-size:16px}
+.toc a{border-left:2px solid #dee0e3;padding-left:14px;text-align:left}
+.toc a.on{border-color:var(--blue);color:var(--blue)}
+.toc .back{margin-top:14px;font-size:14px;width:fit-content}
+.inpost .tools{visibility:hidden}
+#list.finding .heading{border:0;padding-top:50px}
+@media(hover:hover){
+ .brand:hover,nav a:hover,.back:hover,.card a:hover h3,.upnext:hover,.toc a:hover,footer a:hover,.feature h1 a:hover{color:var(--blue)}
+ .tool:hover,.cat:not([aria-pressed=true]):hover{color:var(--blue);background:var(--soft)}
+ .btn:hover{background:#1645d2;transform:translateY(-2px)}
+ a:hover .art svg,.art:hover>svg{transform:scale(1.035)}
+}
+@media(max-width:1040px){
+ :root{--p:4.75vw}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 24px}
+ .card h3{font-size:21px}
+ .search{width:150px}
+ .tools{gap:10px}
+ .feature .art{aspect-ratio:1.32}
+ .hero-act{margin-top:21px}
+ .feature h1{margin:14px 0}
+ .layout{grid-template-columns:minmax(0,1fr) 166px}
+}
+@media(max-width:800px){
+ #find{display:flex}
+ .top{position:relative;gap:12px;height:70px}
+ .tools{gap:8px}
+ .search{display:none}
+ .top.expanded{margin-bottom:58px}
+ .top.expanded .search{display:flex;position:absolute;top:68px;width:100%;height:42px;font-size:16px}
+ .feature h1{font-size:30px}
+ .feature .art{aspect-ratio:1.16}
+ .layout{grid-template-columns:1fr;gap:0;padding-top:35px}
+ .toc{display:none}
+ .inpost .tools{display:none}
+ .inpost .top{display:flex;justify-content:space-between}
+}
+@media(max-width:680px){
+ :root{--p:5.3vw}
+ .top{display:flex;justify-content:space-between}
+ .brand{font-size:19px;gap:5px}
+ .brand svg{width:26px;height:26px}
+ nav{font-size:14px;gap:19px}
+ .tools{gap:10px}
+ .tools .tool{border:none;width:25px;height:39px;border-radius:6px}
+ .feature{display:flex;flex-direction:column;align-items:stretch;gap:24px;padding:25px 0 34px}
+ .feature .art{aspect-ratio:1.66}
+ .feature h1{font-size:clamp(31px,8.6vw,43px);line-height:1.28;margin:9px 0 14px}
+ .feature p{max-width:none}
+ .hero-act{margin-top:20px}
+ .btn{min-height:44px}
+ .hero-act .tool{width:44px;height:44px}
+ .heading{flex-direction:column;align-items:start;gap:12px;padding:23px 0 18px}
+ .cats{width:100%;justify-content:space-between;gap:2px}
+ .cat{padding-inline:clamp(10px,3.2vw,17px);line-height:34px}
+ .grid{gap:26px;padding-bottom:46px;grid-template-columns:1fr}
+ .card a{display:grid;grid-template-columns:35% 1fr;grid-template-rows:auto 1fr;column-gap:15px}
+ .card .art{grid-row:1/3;aspect-ratio:1.19}
+ .card .meta{margin:3px 26px 5px 0;gap:7px;font-size:12px}
+ .card .tool{top:-2px;right:-2px;width:28px;height:28px;background:none;color:#5c687d}
+ .card .tool[aria-pressed=true]{color:var(--blue)}
+ .card h3{font-size:17px;line-height:1.45}
+ .card p{display:none}
+ .layout .art{aspect-ratio:1.55;margin-bottom:26px}
+ .copy h2{font-size:22px;margin:28px 0 12px}
+ .copy p{font-size:16px;line-height:1.98}
+ .stand{font-size:16px}
+ .upnext strong{font-size:18px}
+ footer .flex{gap:10px;font-size:13px}
+ footer .brand{font-size:17px;gap:4px}
+}
+@media(max-width:390px){
+ nav{gap:13px;font-size:13px}
+ .tools{gap:5px}
+ .brand{font-size:17px}
+ .brand svg{width:22px;height:22px}
+ .top{gap:4px}
+ .card a{column-gap:11px}
+ .card h3{font-size:16px}
+ .card .meta{font-size:11px}
+ .cat{padding-inline:9px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="grid" width="47" height="47" patternUnits="userSpaceOnUse"><path d="M0 47V0H47" fill="none" stroke="#658de9" stroke-width="2" opacity=".65"/></pattern>
+<pattern id="paper" patternUnits="userSpaceOnUse" width="47" height="47"><path d="M1 1h1M12 5h2M28 9h1M23 2h1M40 3h2M4 26h1M21 44h2M10 33h1M30 34h1M42 29h2M15 17h1M43 41h1M32 20h2M4 12h2" stroke="#fff" opacity=".85" stroke-width="1.5"/><path d="M2 35h2M13 28h2M23 14h1M28 26h1M39 10h2M9 44h2M41 21h1M26 39h1M19 20h1M6 8h1" stroke="#13274f" stroke-width="1.3" opacity=".7"/></pattern>
+<symbol id="plane" viewBox="0 0 36 36"><path fill="#2856e4" d="M1 14.5 34.6 2 25 33l-12-11L29 7 10 19Z"/><path fill="#7fa5ff" d="m10 19 19-12-16 15-1 8Z"/><path fill="#143cba" d="m12 30 1-8 5 4Z"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M6 3h12q1 0 1 1v17l-7-4-7 4V4q0-1 1-1Z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5.2 5.2"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M8 14 6 16a4 4 0 0 0 6 5l5-5a4 4 0 0 0 0-6M16 10l2-2a4 4 0 0 0-6-5l-5 5a4 4 0 0 0 0 6" transform="rotate(90 12 12)"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+<symbol id="burst" viewBox="0 0 24 24"><path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17" stroke="currentColor" stroke-width="3"/></symbol>
+</defs></svg>
+<header>
+<div class="wrap top">
+<a class="brand" href="https://luziyu21.github.io/"><svg aria-hidden="true"><use href="#plane"/></svg>luziyu21</a>
+<nav aria-label="站点导航"><a href="https://luziyu21.github.io/">主页</a><a href="https://luziyu21.github.io/blog/" id="blog" aria-current="page">博客</a><a href="https://luziyu21.github.io/tools/">工具箱</a></nav>
+<div class="tools flex">
+<label class="search"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input type="search" placeholder="搜索文章" id="query" maxlength="80" aria-label="搜索文章"><kbd>/</kbd></label>
+<button class="tool" id="find" aria-label="展开搜索" aria-expanded="false"><svg class="icon"><use href="#search"/></svg></button>
+<button class="tool" id="saved" aria-label="我的收藏" title="我的收藏" aria-pressed="false"><svg class="icon"><use href="#save"/></svg></button>
+</div>
+</div>
+</header>
+<main>
+<section id="list" class="wrap" aria-label="个人博客">
+<div id="hero"></div>
+<div class="flex between heading">
+<h2><svg aria-hidden="true"><use href="#burst"/></svg><span id="listTitle" aria-live="polite">更多文章</span></h2>
+<div class="flex cats" role="group" aria-label="文章分类"></div>
+</div>
+<div class="grid" id="cards"></div>
+</section>
+<section id="post" hidden></section>
+</main>
+<footer class="wrap flex between">
+<a class="brand" href="https://luziyu21.github.io/"><svg aria-hidden="true"><use href="#plane"/></svg>luziyu21</a>
+<div class="flex"><a href="https://luziyu21.github.io/manye-travel/">漫野旅行手册</a><button class="back" data-up>回到顶部<svg class="icon"><use href="#up"/></svg></button></div>
+</footer>
+<div id="notice" role="status" hidden></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const icon=n=>'<svg class="icon" aria-hidden="true"><use href="#'+n+'"/></svg>';
+
+/* 五幅插图都由浏览器直接绘制 */
+function repeat(n,fn){return Array.from({length:n},(_,i)=>fn(i)).join('')}
+function pines(n,x,y,w,h,dir,c){
+ return '<g fill="'+c+'">'+repeat(n,i=>{
+ const t=i/n,height=h*(.55+.21*Math.sin(i*63.4)+.16*Math.cos(i*4))*(.4+.6*(dir===1?t:1-t));
+ return '<path transform="translate('+(x+t*w)+' '+(y+10*Math.cos(i*.42)+15*Math.sin(i*4.27))+') scale('+(height/100)+')" d="M0-100 12-58 7-60 18-32 12-36 24 0H-24L-13-34-19-32-7-61-13-56Z"/>'
+ })+'</g>'
+}
+function drawing(n){
+ const blue='#194bce',ink='#132748',cream='#fff9e2';
+ const art=[
+ `<rect width="800" height="520" fill="#9ecbff"/>
+ <circle cx="523" cy="172" r="83" fill="#ff653c"/>
+ <path d="M0 160Q32 157 70 145T168 132L350 144C265 147 197 146 164 153L65 163 0 170ZM672 81 755 72 800 72V86ZM604 158l104-8 92 5v13Z" fill="#ffeeda"/>
+ <path d="M0 73 41 113 104 136 123 161 162 155 199 201 216 189 261 225 299 194 321 206 376 162 386 167 440 119 461 129 508 184 534 174 597 209 697 187 800 95V358H0Z" fill="#487de9"/>
+ <path d="m268 245 31-51 21 13 57-46 9 6 54-49 21 11 48 54 25-9 41 25-39-8-8 4-16-2 13 16-31-11-15-18-4 6-20-39-3 16-12-30-9 39-16 11-22 44 4-48-36 35 5-22-20 9-53 52 14-43Z" fill="#fffbeb"/>
+ <path d="M0 107 89 161 165 244 202 239 286 277 392 326H0ZM800 99 751 163 690 187 664 218 624 215 534 269 444 303 391 330H800Z" fill="#2554c9"/>
+ <path d="M0 179 98 234 174 269 315 315H0ZM800 191 760 218 708 225 648 280 535 322H800Z" fill="#0d3399"/>
+ <path d="M0 310 359 305 496 305 800 306V520H0Z" fill="#64acff"/>
+ <path d="M0 391 384 354 85 393 448 366 237 401 800 362V520H0Z" fill="#357ae7"/>
+ <path d="m518 308-97 5 121 2-48 4 59 3-69 2 48 5-82 14 69-4-54 13 82-10-22-6 68-11-54 1 28-6Z" fill="#ffd2a7"/>
+ ${repeat(28,i=>`<path d="M${135+(i*269)%493} ${316+(i*22)%157}l${14+54*Math.sin(i*2)} -2" stroke="#c2e8ff" stroke-width="${1+i%3}" opacity=".82"/>`)}
+ <path d="M0 281 97 307 237 320 283 333 113 333 206 344 0 361ZM800 264 674 306 581 332 625 340 800 335Z" fill="#092463"/>
+ ${pines(32,2,319,194,98,-1,'#092463')}${pines(38,647,329,158,107,1,'#092463')}
+ <path d="M0 381 250 456 363 520H0ZM800 389 655 423 523 490 434 520H800Z" fill="#0a3169"/>
+ <path d="M0 405 233 469 310 520H0ZM800 436 715 447 558 520H800Z" fill="#081e46"/>
+ ${pines(24,0,422,162,232,-1,'#0a3169')}${pines(26,610,447,214,184,1,'#0a3169')}
+ ${pines(28,0,482,225,324,-1,'#081e46')}${pines(26,636,491,218,246,1,'#081e46')}
+ <path d="M0 485h201l90 35H0ZM675 485h125v35H577Z" fill="#081e46"/>
+ <g transform="translate(416 397)"><path d="M-45 0H40L26 12H-28Z" fill="#e74625"/><path d="M-39-5 1-83V-5Z" fill="#fff9e3"/><path d="M7-5V-61L35-5Z" fill="#ffc657"/><path d="M-22 17h49l-6 4h-38" fill="#2552c3"/></g>
+ <path d="M69 86C80 26 224 63 204 101S118 91 161 71 290 131 318 82" fill="none" stroke="#163a84" stroke-width="2.5" stroke-dasharray="7 7"/>
+ <path d="M267 59 384 34 333 103 314 74Z" fill="#fff9e2"/><path d="M314 74 384 34 324 82 297 97Z" fill="#3873e1"/><path d="m297 97 27-15 4 6Z" fill="#153d9e"/>`,
+ `<rect width="800" height="520" fill="#c6d8ff"/><path d="M0 0H800V520H0Z" fill="url(#grid)"/>
+ <g transform="rotate(-9 400 260)"><rect x="142" y="79" width="526" height="398" rx="10" fill="#759ded"/><rect x="126" y="56" width="526" height="398" rx="10" fill="#fffdf2"/>
+ <path d="M193 10V507M586 10V507M86 135H693M86 365H693M86 314H693" stroke="#4780f9" stroke-width="3" stroke-dasharray="11 6"/>
+ <path d="M193 365 289 135H341L437 365H370L351 314H265L247 365ZM279 272H336L309 193Z" fill-rule="evenodd" fill="${blue}"/>
+ <circle cx="546" cy="173" r="39" fill="#ff6231"/>
+ <path d="M478 226V356M586 226V356M478 287h108m-91-14-17 14 17 14m74-28 17 14-17 14" fill="none" stroke="${ink}" stroke-width="7"/>
+ ${[193,586].map(x=>[135,365].map(y=>`<rect x="${x-8}" y="${y-8}" width="16" height="16" fill="white" stroke="${blue}" stroke-width="4"/>`).join('')).join('')}</g>`,
+ `<rect width="800" height="520" fill="#ffdbae"/>
+ <circle cx="506" cy="193" r="106" fill="#f95226"/>
+ <path d="M0 121 220 233 343 191 439 257 600 204 800 134V520H0Z" fill="#ee9558"/>
+ <path d="M0 268Q110 155 281 270S570 342 800 200V520H0Z" fill="#bc4933"/>
+ <path d="M0 291Q90 265 253 319T570 294L800 264V520H0Z" fill="#722f40"/>
+ <path d="M258 520Q209 465 382 420T452 315L478 305Q654 388 461 434T495 520Z" fill="#ffc772"/>
+ ${pines(17,0,385,237,286,-1,'#412c40')}${pines(14,598,370,222,230,1,'#412c40')}
+ <path d="M0 341 165 377 335 520H0ZM800 345 624 419 518 520H800Z" fill="#412c40"/>
+ <path d="M171 97q24-6 45 17 6-19 36-20M267 114q19-2 32 12 8-13 24-14M115 145q15-6 32 10 2-11 21-16" stroke="#7c2e32" stroke-width="6" fill="none"/>`,
+ `<rect width="800" height="520" fill="#bce2d0"/>
+ <g transform="translate(208 395) rotate(-14)"><circle r="66" fill="#226249"/>
+ ${['#d48c24','#ef4f34','#335be1','#164437'].map((c,i)=>`<g transform="rotate(${i*27})"><rect x="-64" y="-332" width="128" height="392" rx="18" fill="${cream}" stroke="#163945" stroke-width="5"/>
+ ${[0,.22,.44].map((a,j)=>`<rect x="-49" y="${-317+j*89}" width="98" height="85" fill="${c}"/><rect x="-49" y="${-317+j*89}" width="98" height="85" fill="white" opacity="${a}"/>`).join('')}</g>`).join('')}
+ <circle r="16" fill="#163945"/></g>
+ <circle cx="527" cy="187" r="94" stroke="#193a3f" stroke-width="13" fill="#fffbe9"/>
+ <path d="M467 187l36 36 79-82" stroke="#287f63" stroke-width="18" fill="none"/>
+ <path d="M593 252l81 86" stroke="#193a3f" stroke-width="32" stroke-linecap="round"/>`,
+ `<rect width="800" height="520" fill="#d4c4fc"/>
+ <g transform="translate(400 260) rotate(8)"><rect x="-252" y="-165" width="532" height="378" rx="21" fill="#7654c9"/>
+ <rect x="-266" y="-186" width="532" height="378" rx="21" fill="#fff8ed" stroke="#262243" stroke-width="7"/>
+ <path d="M-266-107H266" stroke="#262243" stroke-width="7"/>
+ ${repeat(3,i=>`<circle cx="${-224+i*38}" cy="-145" r="11" fill="${['#ff6542','#ffbc30','#249d80'][i]}"/>`)}
+ <path d="m-105-28-80 72 80 73M105-28l80 72-80 73M39-54l-78 185" stroke="#6741ca" stroke-width="29" stroke-linejoin="round" fill="none"/>
+ <path d="M140 64 268 108 210 124 190 187Z" fill="#ffb723" stroke="#262243" stroke-width="7" stroke-linejoin="round"/></g>`];
+ return `<svg aria-hidden="true" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice">${art[n]}<path fill="url(#paper)" opacity=".28" d="M0 0H800V520H0Z"/></svg>`
+}
+const drawings=[0,1,2,3,4].map(drawing);
+
+const articles=[
+ {id:'one-file',cat:'网页',title:'把一场旅行装进一个 HTML 文件',lead:'从手绘封面到离线清单，拆开一本能放进口袋的网页手册。',body:[
+ ['先写下三个问题',`<p>想象一下，明早六点就要出门。你打开手机，要在最短的时间里找到集合地点、今天的行程，以及还没放进包里的东西。这个场景决定了手册的顺序。</p>
+ <p>先在一张纸上画出三块区域。第一块只写目的地和当天的第一件事。第二块放一条能展开的时间线，地点在前，备注在后。最后一块列出可以打勾的物品。每加一项内容，都回到那三个问题，看看它值得占据哪一块空间。</p>
+ <blockquote>如果一页只有十秒钟可读，哪些字必须被看见？</blockquote>`],
+ ['把素材带上',`<p>浏览器打开一个 HTML 文件时，会按照页面里的地址寻找样式、脚本和图片。只把首页发给同行的人，旁边的图片文件夹却留在电脑里，手册就会出现缺口。</p>
+ <p>小项目可以把样式写进 style 标签，交互逻辑放进 script 标签。手绘封面如果由线条与色块组成，直接嵌入 SVG 就能保留轮廓。试试这片只有两座山和一个太阳的天空。</p>
+ <pre>&lt;svg viewBox="0 0 240 90"&gt;
+  &lt;rect width="240" height="90" fill="#c6deff"/&gt;
+  &lt;circle cx="155" cy="32" r="18" fill="#fd6e3d"/&gt;
+  &lt;path d="M0 90L78 19L142 90Z" fill="#2654bf"/&gt;
+  &lt;path d="M88 90L172 43L240 90Z" fill="#163565"/&gt;
+&lt;/svg&gt;</pre>
+ <svg viewBox="0 0 240 90" role="img" aria-label="蓝色山峦与橙色落日的代码示例" style="border-radius:12px;width:100%"><rect width="240" height="90" fill="#c6deff"/><circle cx="155" cy="32" r="18" fill="#fd6e3d"/><path d="M0 90L78 19L142 90Z" fill="#2654bf"/><path d="M88 90L172 43L240 90Z" fill="#163565"/></svg>
+ <p>照片适合先裁到实际使用的比例，再压缩为 WebP，最后转成数据网址写入图片标签。小图也别直接复用一张全尺寸原片。为了检查体积，可以按文件大小给原图排个序，先处理最大的两张。</p>`],
+ ['清单要能重新开始',`<p>给水壶、相机和充电器各分配一个固定编号。勾选时仅保存编号，再打开时用它们恢复勾选状态。这样即使调整了物品顺序，也不会把水壶的勾打到相机上。</p>
+ <p>本地存储有边界。把文件发到另一台设备，或换个浏览器打开，已勾选的内容未必跟得过去。给清单加一个导出纯文本的按钮，就能在出发前留下可分享的一份。浏览器不允许保存时，页面也应该明确提示。</p>`],
+ ['最后一次断网测试',`<p>把 HTML 单独复制到一个空文件夹，断开网络，再用新的浏览器窗口打开。按真实使用顺序试一次：找路线、展开说明、勾选物品、导出清单、刷新复查。别忘了用窄屏试试，尤其留意最靠近屏幕底部的按钮。</p>
+ <p>可以在<a href="https://luziyu21.github.io/manye-travel/">漫野旅行手册</a>里试一遍。手册中的路线参数用来演示排版和交互，做自己的版本时，再填入已经确认的行程。</p>`]
+ ]},
+ {id:'spacing',cat:'设计',title:'留白有刻度，页面才有节奏',lead:'用三档间距整理一张路线卡片，让标题、说明和操作各归其位。',body:[
+ ['先拿掉分隔线',`<p>一张路线卡片有照片、地名、标题、简介、时长和一个按钮。给每两项之间都加一条线，结构很快就会变得像表格。先把线去掉，再把六项排在一列，看看哪里应该自然地停顿。</p>
+ <p>地名回答“在哪里”，标题回答“看什么”，它们适合靠在一起。简介负责展开解释。时长和按钮都和下一步决定有关，可以合成最后一组。弄清楚这些关系，才能决定每个空隙要留给谁。</p>`],
+ ['给间距分三档',`<p>以 8 像素为一个小单位，先试试 8、16、32 三个数。第一档用在地名和标题之间，第二档隔开图片与文字，最后一档放在正文和操作区之间。它们只是一组起点，关键是相互之间的大小关系。</p>
+ <pre>.card {
+  --near: 8px;
+  --apart: 16px;
+  --break: 32px;
+}
+.card h3 { margin: var(--near) 0 0; }
+.card .content { padding: var(--apart); }
+.card .actions { margin-top: var(--break); }</pre>
+ <p>下面两张卡片用了完全相同的文字。把目光稍微移远，看看哪一张更容易识别出三组内容。</p>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr));gap:15px">${[false,true].map(v=>`<div style="padding:18px;background:#e9effb;border-radius:12px"><small style="color:#426193">新疆 · 伊犁</small><h3 style="margin-top:${v?8:19}px">草原漫步</h3><div style="margin-top:${v?16:19}px">穿过云杉投下的长影。</div><div style="margin-top:${v?32:19}px;color:#2856e4;font-size:14px">约 4 小时　→</div></div>`).join('')}</div>`],
+ ['把行高也算进去',`<p>两个元素之间实际看见的空隙，还包括上方文字基线以下、下方文字字面以上的部分。字号越大、行高越松，字面之间的距离就越容易超过预期。</p>
+ <p>有个简单的检验方法。把标题改成两行，把简介改成四行，再临时换一套字体。如果标题看起来离自己的地名很远，先调整行高，再动外边距。否则，调好一个单行标题，就可能破坏同一排的多行标题。</p>`],
+ ['在小屏上做减法',`<p>手机上横向空间更少，长标题会自然增加卡片高度。可以把组间距从 32 缩到 24，保留组内的 8。最后把两张卡片接起来看，前一张的按钮与下一张的标题仍要隔得够远。</p>
+ <p>检验标准很朴素。遮住照片，隐藏背景色，单靠标题、间距和对齐，读者还能不能一眼看出每段简介属于哪条路线？</p>`]
+ ]},
+ {id:'three-lines',cat:'旅行',title:'走到日落时，写下三行字',lead:'在地名之外，多记一个声音、一个动作和一处变化。',body:[
+ ['声音会补上画面之外的事',`<p>相册里有一张傍晚的海。拍照时背后正好经过一辆送货的三轮车，车斗里一串空玻璃瓶撞在一起。照片留下了海，瓶子的声音却很难从画面里找回来。</p>
+ <p>给这张照片写第一行字，从听见的东西开始。先别急着写“宁静”或者“热闹”。试着分辨声源的方向、距离和节拍。两次浪声之间的那一小段空白，也可以算作一个细节。</p>
+ <blockquote>第二道浪退下去，身后的车斗里响了三声玻璃瓶。</blockquote>`],
+ ['第二行，只追一个动作',`<p>很多游记都从“我们到了”开始。把主语换成当时注意到的一个人，甚至一件东西。比如风里的塑料袋，站牌旁的狗，或者坐在小凳上修补渔网的手。</p>
+ <p>动作要短到能在脑中重放。试着删掉所有表示心情的词，只保留一个动作的起点和落点。读者会从物件的位置里猜到发生了什么。</p>
+ <blockquote>摊主拿起一块圆石头，压住被风掀开的价目表。</blockquote>`],
+ ['用时间收尾',`<p>第三行需要多等一会儿。挑一个固定的参照物，比如防波堤的影子。等影子越过一双鞋，或者小船从灯塔左边移到右边，时间就有了可以写下来的形状。</p>
+ <blockquote>等我喝完一杯水，堤坝的影子已经爬过第二级台阶。</blockquote>
+ <p>三行字写完，顺手添上地名和照片编号。回家后把它们放在一起，读一遍。声音让画面多出一层空间，动作带来人物，最后一行替这一刻标记了时间。</p>`],
+ ['留一张随身的空白卡',`<pre>地点 / 照片编号
+
+我听见了什么？
+谁做了一个怎样的小动作？
+离开前，哪一样东西变了？</pre><p>下一次散步时就能试。选一个熟悉的路口，给自己五分钟。等三行都写满，再拍下最后一张照片。</p>`]
+ ]},
+ {id:'palette',cat:'工具',title:'从一张照片，取出一组配色',lead:'把风景里的颜色分配给纸面、正文和按钮，再做一次可读性检查。',body:[
+ ['先决定颜色的工作',`<p>想从湖边的照片做出一张路线海报，第一反应往往是把湖面上最亮的蓝取出来铺满纸面。结果很可能是标题被淹没，照片里的蓝也失去了层次。</p>
+ <p>可以先把颜色分成四个角色。天空里最淡的一层给背景，树林最深的阴影给正文，湖水里的中间色负责链接，船桨边的一点橘黄留给重点。取色时绕开树叶边缘和水面反光，在一小块颜色均匀的区域里取三次，挑一个接近中间的值。</p>`],
+ ['试做一张色卡',`<p>下面是按这四个角色调出的一组示例。先把背景、文字两色放在一起，再分别叠加蓝色和橘色，观察注意力会先落在哪里。</p>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:10px;margin:22px 0">${['#F3F7FD','#16283D','#204EC7','#FFAD4C'].map((c,i)=>`<div style="padding:13px;background:${c};color:${i===1||i===2?'white':'#16283d'};border-radius:12px;border:1px solid #20292310"><b>${['纸面','正文','链接','标记'][i]}</b><div style="margin-top:29px;font-family:monospace">${c}</div></div>`).join('')}</div>
+ <p>如果链接和正文看上去很接近，给链接加一条下划线。橙色适合做标记的底色，上面配深色字。这样，主次关系除了颜色之外，还有形状可以辨认。</p>`],
+ ['把色块换成长文字',`<p>小色块好看，排成两页正文未必舒服。取一段至少四行的文字，放入普通字重、加粗字和一条链接。再缩小到手机的宽度，检查换行后还能不能迅速找到链接。</p>
+ <p>在<a href="https://luziyu21.github.io/tools/">工具箱</a>里准备好色值，另存一份纯文本的角色表。下一次替换封面时，先调最浅与最深的两个颜色，最后再动强调色。每轮只动一个变量，能更快看出问题出在哪儿。</p>`]
+ ]},
+ {id:'linkable',cat:'网页',title:'给单页网站的每篇文章一个地址',lead:'让收藏、刷新和浏览器的后退键，都能找回同一篇文章。',body:[
+ ['从一条能发出去的链接开始',`<p>假设你在一个页面里放了五篇文章。点开第三篇，屏幕上的内容变了，地址栏还停在首页。把这个网址发给朋友，对方只能从五篇文章里再找一次。</p>
+ <p>静态页面可以把文章的短名称放在网址末尾，用井号分隔。比如这个博客的第一篇文章就用 <a href="#one-file">#one-file</a> 标记。只要首页能打开，页面脚本就能根据这个标记选出对应文章。</p>`],
+ ['把打开页面和切换文章合成一步',`<p>新访客打开链接时要读一次地址。读者在站内点下一篇，或者按浏览器的后退键，也要再读一次。把渲染逻辑写在同一个函数里，可以减少两种入口表现不一致的情况。</p>
+ <pre>function render() {
+  const id = location.hash.slice(1);
+  const article = articles.find(item =&gt; item.id === id);
+  if (article) showArticle(article);
+  else showIndex();
+}
+
+window.addEventListener('hashchange', render);
+render();</pre>
+ <p>这里的 articles 是文章列表，showArticle 和 showIndex 分别负责展示正文与目录。只在已有列表里匹配文章。遇到拼错的短名称，就展示目录并告诉读者没有找到对应文章。</p>`],
+ ['改标题时保留地址',`<p>今天叫《林间散步》，下周也许想改成《树影的方向》。短名称可以一直沿用 forest-walk。让文章的身份与显示标题各自独立，改稿、调序和增加新栏目就不会轻易弄坏旧链接。</p>
+ <p>更细一点，还可以把小节也放进地址。比如 <a href="#spacing/2">#spacing/2</a> 会直接带你去看三档间距的示例。章节顺序经常调整时，给每一节也分配稳定的短名称更合适。</p>`],
+ ['出门前做个小测试',`<p>打开一篇文章，把网址复制到新窗口，确认标题和正文都对。继续点下一篇，再后退一次。最后，给原网址加一个不存在的名字，检查读者还能回到目录。</p>
+ <p>如果三个动作都顺手，分享链接就成了阅读流程里很自然的一步。</p>`]
+ ]}
+];
+
+const input=$('#query'), key='luziyu21.blog.saved.v1';
+let saved=[],filter='全部',onlySaved=false,timer,storage=true,fromIndex=false,previous=0;
+try{const a=JSON.parse(localStorage.getItem(key));if(Array.isArray(a))saved=a.filter(id=>articles.some(p=>p.id===id))}catch{storage=false}
+articles.forEach((a,i)=>{
+ a.i=i;
+ const text=a.body.flat().join(' ').replace(/<[^>]+>/g,'');
+ a.words=[a.title,a.lead,a.cat,text].join(' ').toLowerCase();
+ a.minutes=Math.max(1,Math.ceil(text.length/380));
+});
+const button=a=>`<button class="tool" aria-label="收藏《${a.title}》" data-save="${a.id}" aria-pressed="${saved.includes(a.id)}" title="收藏或取消收藏">${icon('save')}</button>`;
+const meta=a=>`<div class="meta"><b>${a.cat}</b><i></i>约 ${a.minutes} 分钟</div>`;
+function announce(msg){
+ const t=$('#notice');clearTimeout(timer);t.hidden=false;t.textContent=msg;timer=setTimeout(()=>t.hidden=true,2100)
+}
+function save(id){
+ const add=!saved.includes(id);saved=add?[...saved,id]:saved.filter(x=>x!==id);
+ try{localStorage.setItem(key,JSON.stringify(saved));storage=true}catch{storage=false}
+ $$('[data-save]').forEach(b=>b.setAttribute('aria-pressed',saved.includes(b.dataset.save)));
+ if(onlySaved&&!$('#list').hidden)index();
+ announce((add?'已加入收藏':'已取消收藏')+(storage?'':' · 仅本次有效'))
+}
+function card(a){return `<article class="card"><a href="#${a.id}"><div class="art">${drawings[a.i]}</div><div>${meta(a)}</div><div><h3>${a.title}</h3><p>${a.lead}</p></div></a>${button(a)}</article>`}
+function index(){
+ const term=input.value.trim().toLowerCase(),plain=!term&&!onlySaved&&filter==='全部';
+ const list=articles.filter(a=>(!onlySaved||saved.includes(a.id))&&(filter==='全部'||a.cat===filter)&&term.split(/\s+/).every(t=>a.words.includes(t))&&(!plain||a.i!==0));
+ $('#list').classList.toggle('finding',!plain);
+ $('#hero').hidden=!plain;
+ const a=articles[0];
+ if(plain)$('#hero').innerHTML=`<article class="feature">
+ <a href="#one-file" class="art" aria-label="阅读《${a.title}》">${drawings[0]}</a>
+ <div><div class="label">精选文章</div>
+ <h1><a href="#one-file">把一场旅行装进<br>一个 <em>HTML<svg viewBox="0 0 200 18" fill="none"><path d="M3 15Q85-1 196 6M45 15Q123 5 184 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></em> 文件</a></h1>
+ <p>${a.lead}</p><div class="flex hero-act"><a class="btn" href="#one-file">阅读全文 ${icon('right')}</a>${button(a)}</div></div></article>`;
+ $('#saved').setAttribute('aria-pressed',onlySaved);
+ $('#listTitle').textContent=plain?'更多文章':(onlySaved?'我的收藏':term?'搜索结果':filter+'文章')+' · '+list.length;
+ $$('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===filter));
+ $('#cards').innerHTML=list.length?list.map(card).join(''):`<div class="empty"><p>${onlySaved&&!saved.length?'还没有收藏文章':'没有找到匹配的文章'}</p>${onlySaved&&!saved.length?'点击文章旁的书签即可在这里保存。':'换个关键词或分类试试。'}<button class="btn" data-reset>查看所有文章</button></div>`;
+}
+function reset(){onlySaved=false;input.value='';filter='全部';index()}
+function view(a){
+ const next=articles[(a.i+1)%articles.length];
+ $('#post').innerHTML=`<div class="bar"><div class="wrap flex between">
+ <button class="back" data-home>${icon('left')}返回文章列表</button>
+ <div class="flex" style="gap:12px">${button(a)}<button class="tool" data-share aria-label="复制链接" title="复制链接">${icon('share')}</button></div></div>
+ <div class="progress"></div></div>
+ <div class="wrap layout"><article>${meta(a)}<h1>${a.title}</h1><p class="stand">${a.lead}</p>
+ <div class="art">${drawings[a.i]}</div><div class="copy">${a.body.map(([title,body],i)=>`<section><h2 id="part-${i+1}">${i+1}. ${title}</h2>${body}</section>`).join('')}</div>
+ <a class="flex between upnext" href="#${next.id}"><div><small>接着读</small><strong>${next.title}</strong></div>${icon('right')}</a>
+ </article>
+ <aside class="toc"><strong>文章目录</strong>${a.body.map(([h],i)=>`<a href="#${a.id}/${i+1}">${h}</a>`).join('')}<button class="back" data-up>${icon('up')}回到顶部</button></aside></div>`;
+}
+function progress(){
+ if(!$('#post').hidden){
+ const items=$$('.copy h2'),pos=items.filter(h=>h.getBoundingClientRect().top<130).length;
+ const pct=Math.min(1,window.scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));
+ $('.progress').style.transform='scaleX('+pct+')';
+ $$('.toc a').forEach((a,i)=>a.classList.toggle('on',i===(pct>=.999?items.length-1:Math.max(0,pos-1))));
+ }
+}
+function route(){
+ const [id,section]=location.hash.slice(1).split('/'),a=articles.find(a=>a.id===id);
+ document.body.classList.toggle('inpost',!!a);
+ $('#post').hidden=!a;$('#list').hidden=!!a;
+ document.title=(a?a.title:'博客')+' · luziyu21';
+ if(a){
+  if(!fromIndex)previous=0;
+  fromIndex=true;
+  if($('#post').dataset.article!==a.id){view(a);$('#post').dataset.article=a.id}
+  $$('.tool[data-save]').forEach(b=>b.setAttribute('aria-pressed',saved.includes(b.dataset.save)));
+  const target=document.getElementById('part-'+section);
+  if(target)target.scrollIntoView();else scrollTo(0,0);
+  progress()
+ }else{
+  index();scrollTo(0,fromIndex?previous:0);fromIndex=false;
+  if(id)announce('没有找到这篇文章，已返回列表')
+ }
+}
+function showSearch(expand){
+ $('.top').classList.toggle('expanded',expand);$('#find').setAttribute('aria-expanded',expand);
+ if(expand)input.focus();
+}
+$('.cats').innerHTML=['全部','网页','设计','旅行','工具'].map(c=>`<button class="cat" data-cat="${c}">${c}</button>`).join('');
+input.addEventListener('input',index);
+$('#find').onclick=()=>{const open=!$('.top').classList.contains('expanded');showSearch(open);if(!open){input.value='';index()}};
+$('#saved').onclick=()=>{onlySaved=!onlySaved;input.value='';filter='全部';index()};
+$('#blog').onclick=e=>{e.preventDefault();reset();previous=0;if(location.hash)location.hash='';else scrollTo(0,0)};
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&e.target!==input&&!$('#list').hidden){
+  e.preventDefault();showSearch(true)
+ }else if(e.key==='Escape'&&e.target===input){input.value='';input.blur();showSearch(false);index()}
+});
+document.addEventListener('click',async e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(a&&!$('#list').hidden){previous=scrollY;fromIndex=true}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.cat){filter=b.dataset.cat;index()}
+ if(b.dataset.save)save(b.dataset.save);
+ if(b.hasAttribute('data-up'))scrollTo(0,0);
+ if(b.hasAttribute('data-home'))location.hash='';
+ if(b.hasAttribute('data-reset'))reset();
+ if(b.hasAttribute('data-share')){
+  try{await navigator.clipboard.writeText(location.href);announce('文章链接已复制')}
+  catch{window.prompt('复制文章地址',location.href)}
+ }
+});
+if('scrollRestoration'in history)history.scrollRestoration='manual';
+window.addEventListener('hashchange',route);
+window.addEventListener('scroll',progress,{passive:true});
+route();
+</script>
+</body>
+</html>
